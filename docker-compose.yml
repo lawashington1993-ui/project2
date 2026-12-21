@@ -1,0 +1,80 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: medilabo
+      MYSQL_USER: medilabo
+      MYSQL_PASSWORD: medilabo
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mongodb:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+
+  patient-service:
+    build: ./patient-service
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "8081:8081"
+
+  notes-service:
+    build: ./notes-service
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    depends_on:
+      - mongodb
+    ports:
+      - "8082:8082"
+
+  risk-service:
+    build: ./risk-service
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      PATIENT_SERVICE_URL: http://patient-service:8081
+      NOTES_SERVICE_URL: http://notes-service:8082
+      RISK_SERVICE_USER: physician
+      RISK_SERVICE_PASSWORD: password
+    depends_on:
+      - patient-service
+      - notes-service
+    ports:
+      - "8083:8083"
+
+  gateway-service:
+    build: ./gateway-service
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    depends_on:
+      - patient-service
+      - notes-service
+      - risk-service
+    ports:
+      - "8080:8080"
+
+  frontend-service:
+    build: ./frontend-service
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      GATEWAY_URL: http://gateway-service:8080
+      GATEWAY_USER: coordinator
+      GATEWAY_PASSWORD: password
+    depends_on:
+      - gateway-service
+    ports:
+      - "8084:8084"
+
+volumes:
+  mysql-data:
+  mongo-data:

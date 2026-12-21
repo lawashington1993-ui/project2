@@ -1,0 +1,25 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: patient-service
+  datasource:
+    url: jdbc:h2:mem:medilabo;DB_CLOSE_DELAY=-1;MODE=MySQL
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+---
+spring.config.activate.on-profile: docker
+spring:
+  datasource:
+    url: jdbc:mysql://mysql:3306/medilabo
+    username: medilabo
+    password: medilabo
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update

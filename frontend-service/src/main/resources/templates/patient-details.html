@@ -1,0 +1,38 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Patient details</title></head>
+<body>
+<p><a th:href="@{/patients}">Back to patients</a></p>
+<h1 th:text="${patient.givenName + ' ' + patient.familyName}"></h1>
+<p>Date of birth: <span th:text="${patient.dateOfBirth}"></span></p>
+<p>Sex: <span th:text="${patient.sex}"></span></p>
+<p>Address: <span th:text="${patient.address}"></span></p>
+<p>Phone: <span th:text="${patient.phone}"></span></p>
+
+<h2>Diabetes risk</h2>
+<p th:if="${risk != null}">
+    <strong th:text="${risk.riskLevel}"></strong>
+    (<span th:text="${risk.triggerTermCount}"></span> trigger terms)
+</p>
+
+<h2>Update patient</h2>
+<form th:action="@{/patients/{id}/update(id=${patient.id})}" th:object="${patient}" method="post">
+    <label>Family name <input th:field="*{familyName}" required></label>
+    <label>Given name <input th:field="*{givenName}" required></label>
+    <label>Date of birth <input th:field="*{dateOfBirth}" type="date" required></label>
+    <label>Sex <input th:field="*{sex}" required></label>
+    <label>Address <input th:field="*{address}"></label>
+    <label>Phone <input th:field="*{phone}"></label>
+    <button type="submit">Update</button>
+</form>
+
+<h2>Medical history</h2>
+<ul>
+    <li th:each="note : ${notes}" th:text="${note.note}"></li>
+</ul>
+<form th:action="@{/patients/{id}/notes(id=${patient.id})}" th:object="${newNote}" method="post">
+    <label>Observation <textarea th:field="*{note}" required></textarea></label>
+    <button type="submit">Add note</button>
+</form>
+</body>
+</html>

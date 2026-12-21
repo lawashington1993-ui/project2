@@ -1,0 +1,43 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    gateway:
+      routes:
+        - id: patient-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/patients/**,/patient/**
+        - id: notes-service
+          uri: http://localhost:8082
+          predicates:
+            - Path=/patHistory/**,/notes/**
+        - id: risk-service
+          uri: http://localhost:8083
+          predicates:
+            - Path=/assess/**,/risk/**
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+---
+spring.config.activate.on-profile: docker
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: patient-service
+          uri: http://patient-service:8081
+          predicates:
+            - Path=/patients/**,/patient/**
+        - id: notes-service
+          uri: http://notes-service:8082
+          predicates:
+            - Path=/notes/**,/patHistory/**
+        - id: risk-service
+          uri: http://risk-service:8083
+          predicates:
+            - Path=/assess/**,/risk/**

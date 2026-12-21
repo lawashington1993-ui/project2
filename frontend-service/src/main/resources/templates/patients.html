@@ -1,0 +1,30 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>MediLabo Patients</title></head>
+<body>
+<h1>Patients</h1>
+<table border="1">
+    <thead><tr><th>ID</th><th>Family name</th><th>Given name</th><th>Date of birth</th><th>Sex</th></tr></thead>
+    <tbody>
+    <tr th:each="patient : ${patients}">
+        <td th:text="${patient.id}"></td>
+        <td><a th:href="@{/patients/{id}(id=${patient.id})}" th:text="${patient.familyName}"></a></td>
+        <td th:text="${patient.givenName}"></td>
+        <td th:text="${patient.dateOfBirth}"></td>
+        <td th:text="${patient.sex}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<h2>Add patient</h2>
+<form th:action="@{/patients}" th:object="${patient}" method="post">
+    <label>Family name <input th:field="*{familyName}" required></label>
+    <label>Given name <input th:field="*{givenName}" required></label>
+    <label>Date of birth <input th:field="*{dateOfBirth}" type="date" required></label>
+    <label>Sex <input th:field="*{sex}" required></label>
+    <label>Address <input th:field="*{address}"></label>
+    <label>Phone <input th:field="*{phone}"></label>
+    <button type="submit">Add</button>
+</form>
+</body>
+</html>

@@ -1,0 +1,94 @@
+# MediLabo Solutions
+
+MediLabo Solutions is a microservices application for managing patient information,
+physician observations, and type 2 diabetes risk assessments.
+
+## Architecture
+
+- `gateway-service`: Spring Cloud Gateway entry point on port 8080.
+- `patient-service`: SQL patient records on port 8081.
+- `notes-service`: MongoDB physician notes on port 8082.
+- `risk-service`: diabetes risk assessment on port 8083.
+- `frontend-service`: independent Spring MVC/Thymeleaf UI on port 8084.
+- `docker-compose.yml`: local deployment of the application and databases.
+
+## Run with Docker
+
+```bash
+docker compose up --build
+```
+
+Open `http://localhost:8084`. Authentication is Basic:
+
+- coordinator / password
+- physician / password
+
+The gateway is available at `http://localhost:8080`.
+
+## Run locally
+
+Use Java 25 (LTS) and Maven:
+
+```bash
+mvn clean package
+```
+
+Start the services separately, then open the frontend.
+
+Platform versions are managed centrally by the root Maven build: Spring Boot
+4.2.0, Spring Cloud 2026.0.0 (including Spring Cloud Gateway 5.1.0), and Spring
+Data MongoDB 5.2.0. These BOM-managed versions are not overridden in module POMs.
+
+## API
+
+Patient aliases are provided for both REST conventions:
+
+- `GET /patients` or `GET /patient`
+- `GET /patients/{id}` or `GET /patient/{id}`
+- `POST /patients` or `POST /patient/add`
+- `PUT /patients/{id}` or `PUT /patient/update/{id}`
+- `DELETE /patients/{id}`
+
+Notes:
+
+- `GET /patHistory/{patientId}`
+- `POST /patHistory/add`
+- `GET /notes/patient/{patientId}` (REST alias)
+- `POST /notes` (REST alias)
+
+Risk:
+
+- `GET /assess/{patientId}`
+- `GET /risk/patient/{patientId}` (REST alias)
+
+## Databases
+
+Patient data is stored in MySQL (H2 for local tests). The patient schema contains
+one normalized table; address and phone are nullable. Physician notes use MongoDB
+because notes are document-oriented and evolve independently from patient records.
+
+## Green Code recommendations
+
+1. **Measure first:** Use application metrics and cloud cost/carbon dashboards to
+   establish CPU, memory, network, and emissions baselines before optimization.
+2. **Scale services independently:** Keep microservices small and autoscale only
+   services with demonstrated load; stop unused local containers and idle environments.
+3. **Return only needed data:** Use DTO projections and pagination, avoiding full
+   patient or notes payloads where the UI requires only summary fields.
+4. **Use caching carefully:** Cache immutable or rarely changing reference data
+   with bounded TTLs, and never cache restricted records unnecessarily.
+5. **Avoid wasteful polling:** Prefer one assessment request per patient view and
+   server-side filtering over repeatedly fetching all patients and notes.
+6. **Keep algorithms lean:** Count trigger terms once, in the smallest required
+   scope, and avoid repeated network calls or redundant document scans.
+7. **Optimize build and image assets:** Use multi-stage Docker builds, pinned slim
+   base images, and `.dockerignore` to reduce build time and transferred/hosted data.
+8. **Automate lifecycle cleanup:** Shut down review environments, remove old images,
+   archive obsolete logs, and schedule backup retention to reduce storage growth.
+9. **Choose efficient infrastructure:** Prefer renewable-energy regions and
+   right-sized instances; compare provider carbon data alongside latency and cost.
+10. **Improve developer discipline:** Lean refactoring, quality checks, and early
+    error detection reduce rework, test runs, storage, and deployment waste.
+
+These recommendations are documentation for future implementation; they are not
+presented as implemented performance guarantees.

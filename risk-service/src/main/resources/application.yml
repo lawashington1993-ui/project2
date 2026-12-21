@@ -1,0 +1,10 @@
+server:
+  port: 8083
+spring:
+  application:
+    name: risk-service
+risk:
+  patient-url: ${PATIENT_SERVICE_URL:http://localhost:8081}
+  notes-url: ${NOTES_SERVICE_URL:http://localhost:8082}
+  service-user: ${RISK_SERVICE_USER:physician}
+  service-password: ${RISK_SERVICE_PASSWORD:password}
