@@ -87,6 +87,17 @@ The MongoDB URI is supplied through `MONGODB_URI`; the credentials are not
 stored in Java, Docker Compose, or the repository. Atlas data is stored in the
 `medilabo` database and the `patient_notes` collection.
 
+The notes service loads the official nine-note test fixture when the collection
+is empty. To replace notes belonging only to test patient IDs 1-4 in an existing
+Atlas collection, explicitly run the one-time seeder:
+
+```powershell
+docker compose run --rm --no-deps --entrypoint java notes-service -jar /app/app.jar --spring.main.web-application-type=none --seed-official-test-data=true
+```
+
+This replaces notes for the four synthetic test patients and leaves notes for
+other patient IDs untouched.
+
 ## Green Code recommendations
 
 1. **Measure first:** Use application metrics and cloud cost/carbon dashboards to

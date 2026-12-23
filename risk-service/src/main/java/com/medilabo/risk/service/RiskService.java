@@ -17,6 +17,8 @@ import java.time.LocalDate;
 import java.time.Period;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
+import java.util.stream.Collectors;
 
 @Service
 public class RiskService {
@@ -66,11 +68,11 @@ public class RiskService {
         String text = Arrays.stream(notes)
                 .map(PatientNote::getNote)
                 .filter(value -> value != null)
-                .reduce("", (left, right) -> left + "\n" + right)
-                .toLowerCase();
+                .collect(Collectors.joining("\n"))
+                .toLowerCase(Locale.ROOT);
         int count = 0;
         for (String trigger : TRIGGERS) {
-            if (text.contains(trigger.toLowerCase())) {
+            if (text.contains(trigger.toLowerCase(Locale.ROOT))) {
                 count++;
             }
         }
@@ -79,20 +81,20 @@ public class RiskService {
 
     String calculateLevel(int count, int age, String sex) {
         if (age > 30) {
-            if (count >= 8) return "Early Onset";
-            if (count >= 6) return "In Danger";
+            if (count >= 8) return "EarlyOnset";
+            if (count >= 6) return "InDanger";
             if (count >= 2) return "Borderline";
             return "None";
         }
 
         boolean male = sex.startsWith("M");
         if (male) {
-            if (count >= 5) return "Early Onset";
-            if (count >= 3) return "In Danger";
+            if (count >= 5) return "EarlyOnset";
+            if (count >= 3) return "InDanger";
             return "None";
         } else {
-            if (count >= 6) return "Early Onset";
-            if (count >= 4) return "In Danger";
+            if (count >= 6) return "EarlyOnset";
+            if (count >= 4) return "InDanger";
             return "None";
         }
     }

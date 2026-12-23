@@ -13,7 +13,7 @@ import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 public class SecurityConfig {
-    // Restricts assessment access while allowing a physician service account to call downstream APIs.
+    // Restricts assessment access to the demo accounts used by the UI and physician API clients.
     @Bean
     SecurityFilterChain filter(HttpSecurity http) throws Exception {
         http.csrf(csrf -> csrf.disable())
@@ -25,7 +25,8 @@ public class SecurityConfig {
     @Bean
     UserDetailsService users(PasswordEncoder encoder) {
         return new InMemoryUserDetailsManager(
-                User.withUsername("physician").password(encoder.encode("password")).roles("PHYSICIAN").build()
+                User.withUsername("physician").password(encoder.encode("password")).roles("PHYSICIAN").build(),
+                User.withUsername("coordinator").password(encoder.encode("password")).roles("COORDINATOR").build()
         );
     }
 
