@@ -12,11 +12,22 @@ physician observations, and type 2 diabetes risk assessments.
 - `frontend-service`: independent Spring MVC/Thymeleaf UI on port 8084.
 - `docker-compose.yml`: local deployment of the application and databases.
 
-## Run with Docker
+## Run with Docker and MongoDB Atlas
+
+MongoDB is hosted in MongoDB Atlas rather than in a Docker container.
+
+1. Create a database user in Atlas.
+2. Add the computer or deployment IP address to Atlas Network Access.
+3. Copy `.env.example` to `.env`.
+4. Replace the placeholders in `MONGODB_URI` with the Atlas cluster host,
+   database username, and database password.
+5. Build and start the application:
 
 ```bash
 docker compose up --build
 ```
+
+Do not commit `.env` or the real Atlas password.
 
 Open `http://localhost:8084`. Authentication is Basic:
 
@@ -27,17 +38,23 @@ The gateway is available at `http://localhost:8080`.
 
 ## Run locally
 
-Use Java 25 (LTS) and Maven:
+Use JDK 21 or JDK 17 and Maven:
 
 ```bash
 mvn clean package
 ```
 
-Start the services separately, then open the frontend.
+Set `MONGODB_URI` before starting the notes service:
+
+```powershell
+$env:MONGODB_URI="mongodb+srv://<database-user>:<password>@<cluster-host>/medilabo?retryWrites=true&w=majority"
+java -jar notes-service\target\notes-service-1.0.0-SNAPSHOT.jar
+```
+
+Start the other services separately, then open the frontend.
 
 Platform versions are managed centrally by the root Maven build: Spring Boot
-4.2.0, Spring Cloud 2026.0.0 (including Spring Cloud Gateway 5.1.0), and Spring
-Data MongoDB 5.2.0. These BOM-managed versions are not overridden in module POMs.
+3.3.5 and Spring Cloud 2023.0.3.
 
 ## API
 
@@ -66,6 +83,9 @@ Risk:
 Patient data is stored in MySQL (H2 for local tests). The patient schema contains
 one normalized table; address and phone are nullable. Physician notes use MongoDB
 because notes are document-oriented and evolve independently from patient records.
+The MongoDB URI is supplied through `MONGODB_URI`; the credentials are not
+stored in Java, Docker Compose, or the repository. Atlas data is stored in the
+`medilabo` database and the `patient_notes` collection.
 
 ## Green Code recommendations
 

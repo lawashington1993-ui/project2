@@ -11,6 +11,7 @@ import java.util.List;
 
 @RestController
 public class PatientController {
+    // This controller exposes patient CRUD operations; it does not contain database SQL itself.
     private final PatientRepository repository;
 
     public PatientController(PatientRepository repository) {

@@ -8,6 +8,7 @@ import jakarta.validation.constraints.NotNull;
 
 @Document(collection = "patient_notes")
 public class PatientNote {
+    // MongoDB stores each physician note as a flexible document; no SQL join or fixed note length is required.
     @Id
     private String id;
     @NotNull

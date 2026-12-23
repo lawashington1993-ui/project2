@@ -13,6 +13,7 @@ import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 public class SecurityConfig {
+    // Protects all physician notes with Basic authentication and BCrypt-encrypted users.
     @Bean
     SecurityFilterChain filter(HttpSecurity http) throws Exception {
         http.csrf(csrf -> csrf.disable())

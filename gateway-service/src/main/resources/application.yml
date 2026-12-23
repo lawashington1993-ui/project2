@@ -9,15 +9,15 @@ spring:
         - id: patient-service
           uri: http://localhost:8081
           predicates:
-            - Path=/patients/**,/patient/**
+            - Path=/patients,/patients/**,/patient,/patient/**
         - id: notes-service
           uri: http://localhost:8082
           predicates:
-            - Path=/patHistory/**,/notes/**
+            - Path=/patHistory,/patHistory/**,/notes,/notes/**
         - id: risk-service
           uri: http://localhost:8083
           predicates:
-            - Path=/assess/**,/risk/**
+            - Path=/assess,/assess/**,/risk,/risk/**
 management:
   endpoints:
     web:
@@ -32,12 +32,12 @@ spring:
         - id: patient-service
           uri: http://patient-service:8081
           predicates:
-            - Path=/patients/**,/patient/**
+            - Path=/patients,/patients/**,/patient,/patient/**
         - id: notes-service
           uri: http://notes-service:8082
           predicates:
-            - Path=/notes/**,/patHistory/**
+            - Path=/notes,/notes/**,/patHistory,/patHistory/**
         - id: risk-service
           uri: http://risk-service:8083
           predicates:
-            - Path=/assess/**,/risk/**
+            - Path=/assess,/assess/**,/risk,/risk/**

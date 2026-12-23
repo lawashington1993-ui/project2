@@ -5,10 +5,10 @@ spring:
     name: notes-service
   data:
     mongodb:
-      uri: mongodb://localhost:27017/medilabo
+      uri: ${MONGODB_URI:mongodb://localhost:27017/medilabo}
 ---
 spring.config.activate.on-profile: docker
 spring:
   data:
     mongodb:
-      uri: mongodb://mongodb:27017/medilabo
+      uri: ${MONGODB_URI:mongodb://localhost:27017/medilabo}

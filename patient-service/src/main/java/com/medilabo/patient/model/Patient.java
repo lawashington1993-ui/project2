@@ -9,6 +9,7 @@ import java.time.LocalDate;
 @Entity
 @Table(name = "patients")
 public class Patient {
+    // JPA maps this entity to the normalized patients SQL table.
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

@@ -11,6 +11,7 @@ import java.util.List;
 
 @RestController
 public class NotesController {
+    // Exposes the Sprint 2 note history and add-note endpoints used by the gateway and frontend.
     private final PatientNoteRepository repository;
 
     public NotesController(PatientNoteRepository repository) {

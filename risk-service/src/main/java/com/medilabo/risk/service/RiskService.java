@@ -4,7 +4,7 @@ import com.medilabo.risk.model.PatientData;
 import com.medilabo.risk.model.PatientNote;
 import com.medilabo.risk.model.RiskReport;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.restclient.RestTemplateBuilder;
+import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -20,6 +20,7 @@ import java.util.List;
 
 @Service
 public class RiskService {
+    // Counts trigger terms once, then applies the age and gender rules from the requirements.
     private static final List<String> TRIGGERS = Arrays.asList(
             "Hemoglobin A1C", "Microalbumin", "Height", "Weight", "Smoking",
             "Abnormal", "Cholesterol", "Dizziness", "Relapse", "Reaction", "Antibody"

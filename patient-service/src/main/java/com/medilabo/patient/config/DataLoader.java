@@ -10,6 +10,7 @@ import java.time.LocalDate;
 
 @Configuration
 public class DataLoader {
+    // Adds representative patients when the database is empty, so the application is immediately testable.
     @Bean
     CommandLineRunner loadPatients(PatientRepository repository) {
         return args -> {

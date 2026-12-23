@@ -8,6 +8,7 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class DataLoader {
+    // Loads one representative note set for each test patient only when MongoDB is empty.
     @Bean
     CommandLineRunner loadNotes(PatientNoteRepository repository) {
         return args -> {

@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class RiskController {
+    // Converts a patient ID into a diabetes risk report for the gateway and frontend.
     private final RiskService riskService;
 
     public RiskController(RiskService riskService) {

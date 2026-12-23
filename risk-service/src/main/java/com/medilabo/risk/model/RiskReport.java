@@ -1,6 +1,7 @@
 package com.medilabo.risk.model;
 
 public class RiskReport {
+    // DTO returned to the frontend and gateway; it contains the result but not sensitive patient fields.
     private Long patientId;
     private String familyName;
     private String givenName;

@@ -12,6 +12,7 @@ import java.util.List;
 
 @Controller
 public class PatientUiController {
+    // Handles browser pages and calls backend APIs only through Spring Cloud Gateway.
     private final WebClient gatewayClient;
 
     public PatientUiController(WebClient gatewayClient) {
